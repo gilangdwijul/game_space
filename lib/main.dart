@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
+
 import 'pages/home_page.dart';
+import 'pages/login_page.dart';
+import 'services/auth_service.dart';
 
 void main() {
   runApp(const GameSpaceApp());
@@ -49,7 +52,59 @@ class GameSpaceApp extends StatelessWidget {
           ),
         ),
       ),
-      home: const HomePage(),
+      home: const AuthGate(),
+    );
+  }
+}
+
+class AuthGate extends StatefulWidget {
+  const AuthGate({super.key});
+
+  @override
+  State<AuthGate> createState() => _AuthGateState();
+}
+
+class _AuthGateState extends State<AuthGate> {
+  final AuthService _authService = AuthService();
+
+  late Future<AuthUser?> _sessionFuture;
+
+  @override
+  void initState() {
+    super.initState();
+    _checkSession();
+  }
+
+  void _checkSession() {
+    _sessionFuture = _authService.getCurrentUser();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<AuthUser?>(
+      future: _sessionFuture,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return const Scaffold(
+            backgroundColor: Color(0xFF090D18),
+            body: Center(
+              child: CircularProgressIndicator(
+                color: Color(0xFF9B35FF),
+              ),
+            ),
+          );
+        }
+
+        if (snapshot.hasError) {
+          return const LoginPage();
+        }
+
+        if (snapshot.hasData && snapshot.data != null) {
+          return HomePage();
+        }
+
+        return const LoginPage();
+      },
     );
   }
 }
