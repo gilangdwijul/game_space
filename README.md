@@ -1,104 +1,187 @@
-# GameSpace
+# GameSpace 2.0
 
-GameSpace adalah aplikasi katalog game berbasis Flutter yang dirancang untuk membantu pengguna menjelajahi daftar game, melihat kategori, dan membaca informasi ringkas setiap game melalui antarmuka bertema gelap dengan aksen ungu.
+<p align="center">
+  <strong>Aplikasi Katalog dan Eksplorasi Game Berbasis Flutter</strong>
+</p>
 
-> **Status proyek:** Prototipe / aplikasi demonstrasi. Data game masih berupa data dummy lokal dan belum terhubung ke API atau database eksternal.
+<p align="center">
+  Temukan, jelajahi, dan simpan game favoritmu dalam satu aplikasi.
+</p>
 
-## Fitur
+---
 
-- **Home:** menampilkan sapaan, banner game unggulan, kategori, dan game populer.
-- **Explore:** menampilkan katalog game beserta gambar, genre, rating, dan deskripsi singkat.
-- **Detail Game:** menampilkan banner, genre, rating, label usia, pengembang, deskripsi, dan gambar cuplikan.
-- **Favorit sementara:** ikon favorit dapat diubah selama halaman detail masih aktif, tetapi statusnya belum disimpan secara permanen.
-- **Navigasi antarhalaman:** pengguna dapat berpindah dari Home ke Explore atau Detail Game.
-- **Tema gelap:** latar biru kehitaman, kartu gelap, dan aksen ungu.
+## Tentang Proyek
 
-## Teknologi
+**GameSpace 2.0** adalah aplikasi mobile berbasis Flutter yang dikembangkan untuk memudahkan pengguna dalam menemukan dan menjelajahi berbagai permainan PC dan browser. Aplikasi ini menggunakan **FreeToGame API** sebagai sumber data sehingga informasi game dapat ditampilkan secara dinamis.
 
-- Flutter
-- Bahasa pemrograman Dart
-- Android Studio
-- Material Design
-- Aset gambar lokal
+GameSpace dirancang dengan tampilan modern bertema gelap (*dark theme*) dan aksen ungu. Selain menyediakan katalog permainan, aplikasi ini dilengkapi dengan autentikasi pengguna, pencarian, filter kategori, detail permainan, daftar favorit, serta riwayat game.
+
+Proyek ini dikembangkan menggunakan Flutter dan Dart dengan penyimpanan lokal untuk mengelola akun serta data pengguna.
+
+## Fitur Utama
+
+### 1. Autentikasi Pengguna
+- Registrasi akun baru.
+- Login menggunakan username dan password.
+- Validasi data ketika registrasi dan login.
+- Penyimpanan sesi login agar pengguna tidak perlu login kembali setiap membuka aplikasi.
+- Logout melalui halaman profil.
+
+### 2. Katalog Game
+- Menampilkan daftar game dari FreeToGame API.
+- Menampilkan game unggulan dan game populer.
+- Menyediakan informasi dasar setiap permainan.
+- Menampilkan gambar thumbnail game.
+
+### 3. Pencarian dan Filter
+- Pencarian game berdasarkan nama.
+- Filter berdasarkan genre atau kategori.
+- Filter berdasarkan platform.
+- Pengurutan daftar game berdasarkan nama dan tanggal rilis.
+
+### 4. Detail Game
+Menampilkan informasi permainan secara lebih lengkap, meliputi:
+- Nama permainan.
+- Gambar atau thumbnail.
+- Deskripsi singkat.
+- Genre.
+- Platform.
+- Developer.
+- Publisher.
+- Tanggal rilis.
+
+### 5. My Favorites
+- Menambahkan game ke daftar favorit.
+- Menghapus game dari daftar favorit.
+- Menampilkan seluruh game yang telah disimpan.
+- Menyimpan data favorit secara lokal berdasarkan akun pengguna.
+
+### 6. Game History
+- Mencatat game yang pernah dibuka.
+- Menampilkan riwayat permainan.
+- Menghapus riwayat permainan.
+- Memisahkan riwayat berdasarkan akun pengguna.
+
+### 7. User Profile
+- Menampilkan informasi akun pengguna.
+- Menampilkan username dan identitas pengguna.
+- Menyediakan fitur logout.
+
+## Teknologi yang Digunakan
+
+| Teknologi | Kegunaan |
+|---|---|
+| Flutter | Framework pengembangan aplikasi mobile |
+| Dart | Bahasa pemrograman |
+| FreeToGame API | Sumber data katalog permainan |
+| HTTP | Komunikasi dengan REST API |
+| SharedPreferences | Penyimpanan data lokal dan sesi pengguna |
+| Crypto | Hashing password menggunakan SHA-256 |
+| Material Design | Komponen dan antarmuka aplikasi |
+| Android Studio | Lingkungan pengembangan |
+
+## Sumber Data API
+
+GameSpace menggunakan layanan **FreeToGame API** untuk memperoleh informasi permainan.
+
+- Website: https://www.freetogame.com/
+- API: https://www.freetogame.com/api
+
+Endpoint utama yang digunakan:
+
+| Endpoint | Fungsi |
+|---|---|
+| `GET /games` | Mengambil daftar game |
+| `GET /game?id={game_id}` | Mengambil detail game |
+| `GET /games?category={category}` | Mengambil game berdasarkan kategori |
+| `GET /games?platform={platform}` | Mengambil game berdasarkan platform |
+
+Data game diperoleh melalui permintaan HTTP dan kemudian diproses menjadi objek model agar dapat digunakan oleh komponen aplikasi.
 
 ## Struktur Proyek
 
+Struktur utama direktori aplikasi:
+
 ```text
-gamespace/
-├── android/                      # Konfigurasi platform Android
+game_space/
+│
+├── android/
 ├── assets/
-│   └── images/                   # Gambar yang digunakan aplikasi
+│   └── images/
+│
 ├── lib/
-│   ├── main.dart                 # Entry point dan tema aplikasi
-│   ├── data/
-│   │   └── game_data.dart        # Data dummy game dan kategori
+│   ├── main.dart
+│   │
+│   ├── models/
+│   │   └── game_model.dart
+│   │
+│   ├── services/
+│   │   ├── auth_service.dart
+│   │   ├── game_api_service.dart
+│   │   ├── favorite_service.dart
+│   │   └── history_service.dart
+│   │
 │   └── pages/
-│       ├── home_page.dart        # Halaman utama
-│       ├── game_list_page.dart   # Halaman katalog / Explore
-│       └── game_detail_page.dart # Halaman detail game
-├── pubspec.yaml                  # Konfigurasi dependensi dan aset
+│       ├── login_page.dart
+│       ├── register_page.dart
+│       ├── home_page.dart
+│       ├── game_list_page.dart
+│       ├── game_detail_page.dart
+│       ├── favorite_page.dart
+│       ├── history_page.dart
+│       └── profile_page.dart
+│
+├── pubspec.yaml
+├── pubspec.lock
 └── README.md
 ```
 
-## Persyaratan
+## Persyaratan Sistem
 
-Pastikan perangkat pengembangan sudah memiliki:
+Sebelum menjalankan proyek, pastikan perangkat pengembangan telah memiliki:
 
-1. Flutter SDK yang terpasang dan dapat diakses dari terminal.
-2. Android Studio.
-3. Android SDK serta Android Emulator, atau perangkat Android fisik.
-4. Plugin Flutter dan Dart di Android Studio.
-5. Versi Flutter/Dart yang sesuai dengan batas SDK pada `pubspec.yaml`.
+- Flutter SDK.
+- Dart SDK yang sesuai dengan konfigurasi proyek.
+- Android Studio atau Visual Studio Code.
+- Android SDK.
+- Android Emulator atau perangkat Android fisik.
+- Koneksi internet untuk mengambil data dari API.
 
-Periksa instalasi dengan:
+## Instalasi dan Menjalankan Aplikasi
+
+### 1. Clone Repository
 
 ```bash
-flutter --version
-flutter doctor
+git clone https://github.com/gilangdwijul/game_space.git
 ```
 
-## Menjalankan Proyek
+### 2. Masuk ke Direktori Proyek
 
-### 1. Buka proyek
-
-Buka folder proyek `gamespace` di Android Studio. Pastikan folder tersebut berisi `pubspec.yaml` dan folder `android/`.
-
-### 2. Periksa aset gambar
-
-Pastikan gambar yang digunakan kode tersedia di `assets/images/` dengan nama file yang tepat:
-
-```text
-featured_game.jpg
-game_action.jpg
-game_adventure.jpg
-game_rpg.jpg
-game_sports.jpg
-game_racing.jpg
-game_strategy.jpg
-detail_banner.jpg
+```bash
+cd game_space
 ```
 
-Nama dan ekstensi harus sama dengan jalur yang dirujuk kode. Jika menggunakan gambar sendiri, pastikan file tersebut merupakan gambar yang valid dan letakkan di folder tersebut.
-
-### 3. Ambil dependensi
-
-Dari terminal pada direktori utama proyek, jalankan:
+### 3. Instal Dependensi
 
 ```bash
 flutter pub get
 ```
 
-### 4. Periksa kode
+### 4. Periksa Konfigurasi Flutter
+
+```bash
+flutter doctor
+```
+
+### 5. Periksa Kode
 
 ```bash
 flutter analyze
 ```
 
-Selesaikan error yang dilaporkan sebelum melanjutkan.
+### 6. Jalankan Aplikasi
 
-### 5. Jalankan di emulator atau perangkat
-
-Nyalakan emulator Android atau sambungkan perangkat yang mengaktifkan USB debugging. Lalu jalankan:
+Pastikan emulator Android telah aktif atau perangkat Android telah terhubung, kemudian jalankan:
 
 ```bash
 flutter devices
@@ -107,42 +190,58 @@ flutter run
 
 ## Membuat APK
 
-Untuk membuat APK release, jalankan dari direktori utama proyek:
+Untuk membangun aplikasi dalam format APK release, jalankan:
 
 ```bash
 flutter build apk --release
 ```
 
-Jika proses berhasil, hasil APK umumnya tersedia di:
+Jika proses berhasil, file APK dapat ditemukan pada direktori:
 
 ```text
 build/app/outputs/flutter-apk/app-release.apk
 ```
 
-## Data Dummy
+## Pengelolaan Data Pengguna
 
-Data game dan kategori disimpan secara lokal di `lib/data/game_data.dart`. Contoh data meliputi nama game, genre, rating, deskripsi, pengembang, label usia, dan jalur gambar. Halaman Home, Explore, dan Detail menggunakan data tersebut.
+GameSpace menggunakan SharedPreferences sebagai media penyimpanan lokal.
 
-Data ini dibuat untuk kebutuhan demonstrasi dan pengembangan antarmuka. Data belum diperoleh dari API, backend, atau database eksternal. Rating, deskripsi, nama pengembang, dan label usia adalah data contoh, bukan klaim resmi mengenai produk game nyata.
+Data yang dikelola meliputi:
+- Informasi akun pengguna.
+- Sesi login.
+- Daftar game favorit.
+- Riwayat permainan.
 
-## Batasan Saat Ini
+Setiap akun memiliki penyimpanan favorit dan riwayat tersendiri sehingga data antar pengguna dapat dipisahkan pada perangkat yang sama.
 
-- Data katalog masih statis dan ditulis langsung dalam kode.
-- Fitur favorit belum disimpan secara permanen.
-- Tombol informasi game hanya menampilkan pesan demonstrasi; aplikasi belum menjalankan atau mengunduh game.
-- Belum ada autentikasi pengguna, backend, atau sinkronisasi data.
-- Aset gambar harus tersedia secara lokal sesuai jalur pada kode.
+Password pengguna disimpan dalam bentuk hash SHA-256 dengan salt. Implementasi autentikasi ini ditujukan untuk kebutuhan demonstrasi dan pembelajaran, bukan sebagai sistem autentikasi produksi.
 
-## Pengembangan Berikutnya
+**Catatan:** Data akun, favorit, dan riwayat disimpan secara lokal. Aplikasi belum menggunakan backend untuk sinkronisasi data antarperangkat.
 
-Beberapa pengembangan yang dapat dipertimbangkan:
+## Batasan Proyek
 
-- Menambahkan pencarian dan filter berdasarkan genre.
-- Menyimpan favorit secara lokal menggunakan shared preferences atau database lokal.
-- Mengambil katalog dari REST API.
-- Menambahkan halaman profil dan pengaturan.
-- Menambahkan pengujian widget untuk halaman utama, katalog, dan detail.
+Beberapa batasan implementasi GameSpace 2.0 saat ini:
 
-## Lisensi
+- Membutuhkan koneksi internet untuk mengambil data game dari FreeToGame API.
+- Penyimpanan akun dan data pengguna masih menggunakan penyimpanan lokal.
+- Data pengguna tidak disinkronkan melalui server atau cloud.
+- Aplikasi berfungsi sebagai katalog dan sumber informasi permainan, bukan sebagai platform untuk menjalankan atau mengunduh game secara langsung.
+- Informasi permainan bergantung pada ketersediaan data dari API.
 
-Belum ada lisensi khusus yang ditetapkan untuk proyek ini. Jika proyek akan dipublikasikan atau digunakan oleh orang lain, tentukan lisensi yang sesuai dan pastikan kamu memiliki hak untuk mendistribusikan semua aset gambar yang digunakan.
+## Pengembangan Selanjutnya
+
+Pengembangan berikutnya dapat mencakup integrasi backend dan database cloud, sinkronisasi akun antarperangkat, peningkatan keamanan autentikasi, pengujian otomatis, serta penyempurnaan pengalaman pengguna.
+
+## Lisensi dan Atribusi
+
+Proyek ini dikembangkan untuk tujuan pembelajaran dan pengembangan aplikasi mobile.
+
+Data permainan diperoleh melalui FreeToGame API. Seluruh informasi dan hak atas game yang ditampilkan tetap menjadi milik pengembang atau pemegang hak masing-masing.
+
+Pastikan ketentuan penggunaan layanan API dan hak distribusi aset visual dipatuhi sebelum mendistribusikan aplikasi secara luas.
+
+---
+
+**Dikembangkan menggunakan Flutter dan Dart.**
+
+Repository: https://github.com/gilangdwijul/game_space
